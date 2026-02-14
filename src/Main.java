@@ -1,13 +1,61 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import Enum.SplitType;
+import service.ExpenceService;
+import service.ExpenceServicelmpl;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ExpenceService service = new ExpenceServicelmpl();
+
+        System.out.println("===== GPay Expense Split App =====");
+
+
+        System.out.print("Paid by (name): ");
+        String paidBy = sc.nextLine();
+
+
+        System.out.print("Total amount: ");
+        double amount = sc.nextDouble();
+
+
+        System.out.print("Number of users: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+
+        System.out.print("Split type (EQUAL / EXACT): ");
+        SplitType splitType = SplitType.valueOf(sc.nextLine().toUpperCase());
+
+        Map<String, Double> users = new HashMap<>();
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print("User " + i + " name: ");
+            String name = sc.nextLine();
+
+            if (splitType == SplitType.EXACT) {
+                System.out.print("Amount for " + name + ": ");
+                double share = sc.nextDouble();
+                sc.nextLine();
+                users.put(name, share);
+            } else {
+                users.put(name, 0.0);
+            }
+        }
+
+        System.out.println("\n===== SPLIT RESULT =====");
+        Map<String, Double> result =
+                service.addExpense(paidBy, amount, splitType, users);
+
+        for (Map.Entry<String, Double> entry : result.entrySet()) {
+            System.out.println(entry.getKey() + " owes ₹" + entry.getValue());
+        }
+
+        sc.close();
     }
 }

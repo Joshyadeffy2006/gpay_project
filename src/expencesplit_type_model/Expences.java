@@ -1,13 +1,27 @@
 package expencesplit_type_model;
+
 import Enum.SplitType;
-import java.util.HashMap;
+import java.util.Map;
 
 public class Expences {
-    private int expence_id;
-    private SplitType split_type;
-    private int group_id;
-    private int paidBy;
-    private Double amount;
-    private HashMap<User, Double> userAccountMap;
+    private String paidBy;
+    private double amount;
+    private SplitType splitType;
+    private Map<String, Double> splitDetails;
 
+    public Expences(String paidBy, double amount,
+                    SplitType splitType, Map<String, Double> splitDetails) {
+        this.paidBy = paidBy;
+        this.amount = amount;
+        this.splitType = splitType;
+        this.splitDetails = splitDetails;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public Map<String, Double> getSplitDetails() {
+        return splitDetails;
+    }
 }
